@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G.S.I</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#0d1b2a;
+--accent:#4facfe;
+--accent2:#00f2fe;
+--danger:#e63946;
+--bg:#f8fafc;
+--text:#1b263b;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+scroll-behavior:smooth;
+}
+
+/* NAV */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:linear-gradient(90deg,#0d1b2a,#1b263b);
+color:#fff;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+width:40px;
+border-radius:50%;
+}
+
+.nav-links{
+display:flex;
+gap:20px;
+}
+
+.nav-links a{
+color:#fff;
+text-decoration:none;
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:var(--accent);
+}
+
+.menu-toggle{
+display:none;
+font-size:24px;
+cursor:pointer;
+}
+
+/* HERO */
+.hero{
+min-height:95vh;
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url('ing.jpeg') center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:#fff;
+}
+
+.hero-box{
+max-width:600px;
+background:rgba(255,255,255,.08);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(12px);
+animation:fadeUp 1s;
+}
+
+.hero h1{
+font-size:clamp(28px,5vw,48px);
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:clamp(14px,2vw,18px);
+opacity:.9;
+}
+
+.btn-main{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:linear-gradient(45deg,var(--accent),var(--accent2));
+color:#fff;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn-main:hover{
+transform:scale(1.15);
+box-shadow:0 0 20px rgba(79,172,254,.6);
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1}
+}
+
+.section{
+padding:60px 20px;
+max-width:1100px;
+margin:auto;
+}
+
+.section p.desc{
+color:#555;
+margin-bottom:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:#fff;
+border-radius:16px;
+padding:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.3s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+width:100%;
+height:5px;
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+top:0;
+left:0;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.03);
+}
+
+.preview-wrapper iframe,
+.preview-wrapper embed{
+width:100%;
+height:200px;
+border:none;
+margin-top:10px;
+border-radius:10px;
+}
+
+.btn{
+padding:6px 12px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:5px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+.btn-open{
+background:var(--accent);
+color:#fff;
+}
+
+.btn-yt{
+background:var(--danger);
+color:#fff;
+}
+
+/* CONTACT */
+.contact{
+background:#fff;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.contact input,
+.contact textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+/* FOOTER */
+.footer{
+background:#0d1b2a;
+color:#fff;
+text-align:center;
+padding:25px;
+margin-top:40px;
+}
+
+/* MODAL */
+#modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+justify-content:center;
+align-items:center;
+}
+
+.modal-box{
+width:90%;
+height:80%;
+background:#fff;
+border-radius:15px;
+overflow:hidden;
+position:relative;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:15px;
+cursor:pointer;
+}
+
+@media(max-width:768px){
+.nav-links{
+display:none;
+flex-direction:column;
+position:absolute;
+top:60px;
+right:0;
+background:#1b263b;
+width:200px;
+padding:20px;
+}
+
+.nav-links.active{
+display:flex;
+}
+
+.menu-toggle{
+display:block;
+}
+}
+
+.card ul{
+margin-top:10px;
+padding-left:20px;
+text-align:left;
+}
+
+.card li{
+font-size:14px;
+margin-bottom:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+<div class="logo">
+<img src="logo.png">
+<span>FRANK QSM</span>
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">
+<i class="fa fa-bars"></i>
+</div>
+
+<div class="nav-links" id="menu">
+<a href="#inicio">Inicio</a>
+<a href="#unidad1">Unidad 1</a>
+<a href="#unidad2">Unidad 2</a>
+<a href="#unidad3">Unidad 3</a>
+<a href="#unidad4">Unidad 4</a>
+<a href="#contacto">Contacto</a>
+</div>
+
+</div>
+
+<!-- HERO -->
+<section class="hero">
+
+<div class="hero-box">
+<h1>Bienvenidos</h1>
+<p>Aquí comparto mi camino como estudiante de Ingeniería de Sistemas de la
+ Universidad Peruana los Andes (UPLA)
+Explora mis proyectos del curso Gerencia de Sistemas de Información. En 16 semanas de 4 unidades.</p>
+<button class="btn-main" onclick="irContenido()">Explorar contenido</button>
+</div>
+
+</section>
+
+<!-- UNIDADES -->
+<section class="section" id="unidad1">
+<h2>Unidad I</h2>
+<p class="desc">AMINISTRACIÓN EN LA NUBE</p>
+<p class="desc">Conoce la administación y la 
+    empresa en la nube, infraestructura de TI y tecnologías 
+    emergentes, para gestionar adecuadamente.
+</p>
+<div class="grid" id="u1"></div>
+</section>
+
+<section class="section" id="unidad2">
+<h2>Unidad II</h2>
+<p class="desc">APLICACIONES EMPRESARIALES DE SISTEMAS DE INFORMACIÓN</p>
+<p class="desc">Genera la obtención de la excelencia operacional e intimidad con el cliente: aplicaciones 
+empresariales, para mejorar la relación y satisfacción con el cliente.</p>
+<div class="grid" id="u2"></div>
+</section>
+
+<section class="section" id="unidad3">
+<h2>Unidad III</h2>
+<p class="desc">INFRAESTRUCTURA DE TECNOLOGIAS DE INFORMACIÓN</p>
+<p class="desc">Identifica la infraestructura de la Tecnología de la Información para ser aplicada en la 
+organización.</p>
+<div class="grid" id="u3"></div>
+</section>
+
+<section class="section" id="unidad4">
+<h2>Unidad IV</h2>
+<p class="desc">DESARROLLO DE SISTEMAS DE INFORMACIÓN EN LA EMPRESA</p>
+<p class="desc">Propone la creación de sistemas de información, para mejorar los sistemas de 
+información.</p>
+<div class="grid" id="u4"></div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section" id="contacto">
+<h2>Contacto</h2>
+<div class="contact">
+<input type="text" placeholder="Nombre">
+<input type="email" placeholder="Correo">
+<textarea placeholder="Mensaje"></textarea>
+<button class="btn-main">Enviar</button>
+</div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+<p>© 2026 Frank Qsm-UNIVERSIDAD PERUANA LOS ANDES</p>
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+<div class="modal-box">
+<span class="close" onclick="cerrarModal()">✖</span>
+<div id="modal-content" style="width:100%;height:100%"></div>
+</div>
+</div>
+
+<script>
+
+// =========================
+// CONTENIDO POR UNIDADES
+// =========================
+const contenido = {
+
+u1: [
+{ 
+titulo:[
+"La información en la empresa",
+"Sistemas de Información",
+"Tipos de sistemas de información",
+"Componentes de los sistemas"
+],
+video:"https://www.youtube.com/embed/NLvcamk5yiM",
+pdf:"pdf/semana 1.pdf"
+},
+
+{ 
+titulo:[
+"Computación en la nube",
+"Modelo de despliegue"
+],
+video:"https://www.youtube.com/embed/MCKdahh2lSo",
+pdf:"pdf/semana 2.pdf"
+},
+
+{ 
+titulo:[
+"Administración de la nube",
+"Funciones",
+"Tecnologías"
+],
+video:"https://www.youtube.com/embed/xT75e-G1eak",
+pdf:"pdf/semana 3.pdf"
+}, 
+
+{ 
+titulo:[
+"Infraestructura de TIModelos de desp",
+"Componentes",
+" Tipos de infraestructura de TI"
+],
+video:"https://www.youtube.com/embed/hRhl6HepzZc",
+pdf:"pdf/semana 4.pdf"
+}
+],
+
+u2: [
+{ 
+titulo:[
+"Los sistemas de información en los negocios",
+"Fundamentos de inteligencia de negocios: bases de datos y administración de la información"
+],
+video:"https://www.youtube.com/embed/0oIl5mwabks",
+pdf:"pdf/semana 5.pdf"
+},
+
+{
+titulo:[
+"Diseño de la Estructura Informática Integral de los Sistemas de Información Gerencial. (Tres Planos: EPS)"
+],
+video:"https://www.youtube.com/embed/Vxpbdj0uVww",
+pdf:"pdf/Semana 6.pdf"
+},
+
+{
+titulo:[
+"Aplicaciones empresariales y EAS (Enterprise Application Software)", "Usos comunes de las aplicaciones empresariales y EAS", "Tipos de sistemas de información empresarial: CRM, SCM, ERP, SIG"
+],
+video:"https://www.youtube.com/embed/OeFeok-vBbk",
+pdf:"pdf/Semana 7.pdf"
+},
+
+{
+titulo:[
+"Gestión de aplicaciones para la nube híbrida", "Software de nube híbrida para un negocio más inteligente"
+],
+video:"https://www.youtube.com/embed/stYh9m7enyA",
+pdf:"pdf/Semana 8.pdf"
+}
+],
+u3: [
+  {
+titulo:[
+"Gobierno de TI.", "Alineamiento estratégico de TI con los objetivos de la empresa, creación de valor", "Gestión de procesos"
+],
+video:"https://www.youtube.com/embed/LfzoVL_enaM",
+pdf:"pdf/semana 9.pdf"
+},
+
+{
+titulo:[
+"Gestión de servicios", " Estrategia del servicio"
+],
+video:"https://www.youtube.com/embed/IaOHdAvSUvI",
+pdf:"pdf/semana 10.pdf"
+},
+
+{
+titulo:[
+"Diseño del servicio", "Transición del servicio"
+],
+video:"https://www.youtube.com/embed/x6I95Eqy4dA",
+pdf:"pdf/semana 11.pdf"
+},
+
+{
+titulo:[
+"Gestión del cambio", "Gestión del conocimiento", "Gestión de Eventos, incidencias y problemas","Centro de servicio"
+],
+video:"https://www.youtube.com/embed/raWtWF78v8w",
+pdf:"pdf/semana 12.pdf"
+}
+],
+
+u4: [
+{
+titulo:[
+"El ciclo de vida del desarrollo de sistemas", "Metodología para el Desarrollo de Sistemas de Información"
+],
+video:"https://www.youtube.com/embed/TLVDBAo1aEY",
+pdf:"pdf/semana 13.pdf"
+},
+
+{
+titulo:[
+"Implementación de sistemas de información"
+],
+video:"https://www.youtube.com/embed/yciRj-m9PfE",
+pdf:"pdf/semana 14.pdf"
+},
+
+{
+titulo:[
+"Exposición de un proyecto práctico de sistemas de información en una empresa"
+],
+video:"https://www.youtube.com/embed/BtuWdQAkpBU",
+pdf:"pdf/semana 15.pdf"
+},
+
+{
+titulo:[
+"Consolidado de la evaluación formativa"
+],
+video:"https://www.youtube.com/embed/Fy7-B67rR4U",
+pdf:"pdf/semana 16.pdf"
+} 
+]
+};
+
+
+// =========================
+// GENERAR UNIDADES
+// =========================
+function generarUnidad(id, nombre){
+
+let html = "";
+let semanas = contenido[id];
+
+// detectar móvil
+const esMovil = /Android|iPhone|iPad/i.test(navigator.userAgent);
+
+for(let i = 0; i < semanas.length; i++){
+
+
+// PDF dinámico
+let pdfHTML = esMovil
+? `<a href="${semanas[i].pdf}" target="_blank" class="btn btn-open">📄 Ver PDF</a>`
+: `<div class="preview-wrapper"><iframe src="${semanas[i].pdf}"></iframe></div>`;
+
+html += `
+<div class="card">
+
+<h3>Semana ${i+1}</h3>
+<small>${nombre}</small>
+
+<ul>
+${Array.isArray(semanas[i].titulo) 
+? semanas[i].titulo.map(t => `<li>${t}</li>`).join("")
+: `<li>${semanas[i].titulo}</li>`}
+</ul>
+
+<p>Contenido académico de la semana.</p>
+
+<div class="preview-wrapper">
+<iframe 
+  src="${semanas[i].video}" 
+  width="100%" 
+  height="200" 
+  frameborder="0" 
+  allowfullscreen>
+</iframe>
+</div>
+
+${pdfHTML}
+
+<button class="btn btn-open"
+onclick="descargarArchivo('${semanas[i].pdf}')">
+Descargar
+</button>
+
+<button class="btn btn-yt" onclick="verArchivo('${semanas[i].video}')">
+Ver
+</button>
+
+</div>
+`;
+}
+
+document.getElementById(id).innerHTML = html;
+}
+
+// =========================
+// FUNCIONES GENERALES
+// =========================
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("active");
+}
+
+function verArchivo(url){
+document.getElementById("modal").style.display="flex";
+document.getElementById("modal-content").innerHTML =
+`<iframe src="${url}" width="100%" height="100%"></iframe>`;
+}
+
+function descargarArchivo(url){
+let a = document.createElement("a");
+a.href = url;
+a.download = "";
+a.click();
+}
+
+function cerrarModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function irContenido(){
+document.getElementById("unidad1").scrollIntoView({
+behavior:"smooth"
+});
+}
+
+
+// =========================
+// INICIAR TODO
+// =========================
+generarUnidad("u1","Unidad 1");
+generarUnidad("u2","Unidad 2");
+generarUnidad("u3","Unidad 3");
+generarUnidad("u4","Unidad 4");
+
+</script>
+
+</body>
+
+</html>
